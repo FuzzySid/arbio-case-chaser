@@ -2,6 +2,8 @@
 
 **From guest problem to fixed.** A prototype that tracks a guest problem as a *case* until the fix is confirmed and the guest has been told, built around one scenario from Arbio's BIG BERLIN HACK challenge.
 
+**Live demo: https://fuzzysid.github.io/arbio-case-chaser/** (static, no server; see [The static demo](#the-static-demo))
+
 > **Independent project.** I did not compete on Arbio's track. I built this afterwards, in my own time, because the problem interested me. It is not affiliated with or endorsed by Arbio. It started from the reply-drafting and cost-metering pieces of an earlier prototype of mine and was rebuilt around Arbio's challenge.
 
 ## The idea
