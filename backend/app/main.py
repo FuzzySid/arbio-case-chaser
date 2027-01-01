@@ -3,9 +3,9 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import briefs, cases, conflicts, cost, inbox, listings, replies
+from app.routers import cases, cost, inbox
 
-app = FastAPI(title="Host Copilot API", version="0.1.0")
+app = FastAPI(title="Case Chaser API", version="0.2.0")
 allowed_origins = ["http://localhost:5173"] + [
     origin.strip()
     for origin in os.getenv("FRONTEND_ORIGINS", "").split(",")
@@ -19,10 +19,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(replies.router, prefix="/api")
-app.include_router(conflicts.router, prefix="/api")
-app.include_router(listings.router, prefix="/api")
-app.include_router(briefs.router, prefix="/api")
 app.include_router(cost.router, prefix="/api")
 app.include_router(cases.router, prefix="/api")
 app.include_router(inbox.router, prefix="/api")

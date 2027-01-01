@@ -80,7 +80,7 @@ def cost_summary(tier: str = Query(default="mid", pattern="^(cheap|mid|premium)$
 
     return {
         "tier": tier,
-        "cost_per_host_month_eur": all_tiers[tier],
+        "cost_per_1000_replies_eur": all_tiers[tier],
         "all_tiers": all_tiers,
         "recent_calls": recent_calls,
     }

@@ -11,7 +11,8 @@ TIER_PRICING_EUR = {
 
 MODEL_TO_TIER = {model: tier for tier, model in TIER_MODELS.items()}
 
+# Used until real calls have been logged. "monthly_volume" is the volume the projection
+# is quoted for: 1,000 drafted replies.
 DEFAULT_AVG_TOKENS = {
-    "reply_draft": {"in": 800, "out": 120, "monthly_volume": 65},
-    "weekly_brief": {"in": 600, "out": 300, "monthly_volume": 4.3},
+    "reply_draft": {"in": 900, "out": 120, "monthly_volume": 1000},
 }

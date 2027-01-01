@@ -7,7 +7,7 @@ type Tier = 'cheap' | 'mid' | 'premium'
 type RecentCall = { timestamp: string; tier: string; tokens_in: number; tokens_out: number; cost_eur: number }
 type Summary = {
   tier: Tier
-  cost_per_host_month_eur: number
+  cost_per_1000_replies_eur: number
   all_tiers: Record<Tier, number>
   recent_calls: RecentCall[]
 }
@@ -37,7 +37,7 @@ export default function CostDashboard() {
       <div>
         <div className="eyebrow"><span className="h-2 w-2 rounded-full bg-accent"/> Usage-based cost projection</div>
         <h1 className="page-title">Model costs</h1>
-        <p className="mt-2 max-w-2xl text-sm text-muted">Monthly cost estimates use token averages from logged calls and the assumed monthly usage profile.</p>
+        <p className="mt-2 max-w-2xl text-sm text-muted">Estimates use the average tokens of the drafts this app has logged, priced for 1,000 drafted replies.</p>
       </div>
     </div>
 
@@ -47,29 +47,29 @@ export default function CostDashboard() {
     {data && <>
       <div className="grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
         <section className="rounded-lg border border-border bg-white p-7">
-          <div className="eyebrow">Monthly cost tier</div>
+          <div className="eyebrow">Model tier</div>
           <div className="mt-2 grid grid-cols-3 rounded bg-base p-1">
             {TIERS.map((option) => <button key={option} onClick={() => setTier(option)} className={`rounded py-2 text-xs ${tier === option ? 'bg-white shadow-card' : ''}`}>{TIER_LABELS[option]}</button>)}
           </div>
           <div className="mt-6">
-            <b className="font-display text-4xl">€{data.cost_per_host_month_eur.toFixed(2)}</b>
-            <span className="ml-2 font-mono text-xs">/ host / mo</span>
+            <b className="font-display text-4xl">€{data.cost_per_1000_replies_eur.toFixed(2)}</b>
+            <span className="ml-2 font-mono text-xs">/ 1,000 replies</span>
             <p className="mt-1 text-sm">Estimated on the {TIER_LABELS[tier]} tier</p>
-            <p className="mt-1 text-xs leading-5 text-muted">Logged calls provide average token usage; assumed monthly volumes are applied to each call type.</p>
+            <p className="mt-1 text-xs leading-5 text-muted">Only messages that are safe to automate are drafted; risky ones skip the model entirely.</p>
           </div>
-          <div className="mt-8 rounded bg-base p-4 text-xs leading-5 text-muted">Projection applies the assumed monthly call volume for reply drafts and weekly briefs to the average tokens recorded for each type.</div>
+          <div className="mt-8 rounded bg-base p-4 text-xs leading-5 text-muted">The projection multiplies the average tokens of logged reply drafts by 1,000 and applies the tier's token prices.</div>
         </section>
 
         <section className="rounded-lg border border-border bg-white p-7">
           <div className="flex justify-between">
             <div><h2 className="font-display text-lg font-semibold">Cost by tier</h2><p className="mt-1 text-xs text-muted">Same usage averages, priced at each tier</p></div>
-            <span className="h-fit rounded bg-base px-2 py-1 font-mono text-[10px]">Monthly / Host</span>
+            <span className="h-fit rounded bg-base px-2 py-1 font-mono text-[10px]">Per 1,000 replies</span>
           </div>
           <div className="mt-6 space-y-5">{TIERS.map((option) => {
             const value = data.all_tiers[option]
             const width = Math.max((value / maxCost) * 100, value > 0 ? 2 : 0)
             return <div key={option}>
-              <div className="flex justify-between text-xs"><span>{TIER_LABELS[option]} {option === tier && <b className="rounded bg-accent px-1 font-mono text-[9px]">ACTIVE</b>}</span><span className="font-mono">€{value.toFixed(2)} / host / mo</span></div>
+              <div className="flex justify-between text-xs"><span>{TIER_LABELS[option]} {option === tier && <b className="rounded bg-accent px-1 font-mono text-[9px]">ACTIVE</b>}</span><span className="font-mono">€{value.toFixed(2)} / 1,000 replies</span></div>
               <div className="mt-1 h-8 overflow-hidden rounded bg-base"><div style={{ width: `${width}%` }} className={`flex h-full items-center px-3 font-mono text-[10px] ${option === tier ? 'bg-accent text-ink' : 'bg-border text-ink'}`}>{TIER_LABELS[option]}</div></div>
             </div>
           })}</div>
