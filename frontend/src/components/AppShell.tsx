@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Building2, ClipboardList, History, MessageSquare, ReceiptText, Users } from 'lucide-react'
 import type { Screen } from '../App'
+import { IS_STATIC } from '../lib/api'
 
 const nav: { name: Screen; icon: typeof MessageSquare }[] = [
   { name: 'Cases', icon: ClipboardList }, { name: 'Replay', icon: History },
@@ -16,6 +17,6 @@ export default function AppShell({ active, onNavigate, children }: { active: Scr
       </div>
       <div className="m-4 flex items-center gap-2 rounded-md bg-base p-3"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink text-accent"><Users size={17}/></span><span><b className="block text-sm">Guest Communication</b><small className="text-xs text-muted">Germany &amp; Austria</small></span></div>
     </aside>
-    <div className="ml-[240px]"><header className="topbar sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border/70 bg-base/95 px-8 backdrop-blur"><div className="text-sm text-muted">Case Chaser <span className="px-1">›</span> <span className="text-ink">{active}</span></div><span className="text-xs text-muted">Independent prototype · all data invented</span></header><main className="mx-auto max-w-[1500px] px-8 py-7">{children}</main></div>
+    <div className="ml-[240px]"><header className="topbar sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border/70 bg-base/95 px-8 backdrop-blur"><div className="text-sm text-muted">Case Chaser <span className="px-1">›</span> <span className="text-ink">{active}</span></div><span className="text-xs text-muted">Independent prototype · all data invented</span></header><main className="mx-auto max-w-[1500px] px-8 py-7">{IS_STATIC && <div className="mb-5 rounded-lg border border-ink/10 bg-accent/30 px-4 py-2.5 text-xs">Static demo: the scenario and the AI drafts were generated ahead of time, so nothing here calls a model. Clone the repo to run it live with your own key.</div>}{children}</main></div>
   </div>
 }

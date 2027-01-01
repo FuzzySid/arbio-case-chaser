@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { Check, ShieldAlert, Sparkles, UserCheck } from 'lucide-react'
+import { IS_STATIC } from '../lib/api'
 import { berlinTime } from '../lib/cases'
 import { approveReply, fetchDraft, fetchInbox, type Approval, type InboxMessage } from '../lib/inbox'
 import CaseCard from './CaseCard'
@@ -104,7 +105,7 @@ export default function InboxView({ initialMoment = null }: { initialMoment?: nu
               className="min-h-28 w-full resize-y rounded border border-border p-3 text-sm leading-6 outline-none focus:border-ink"/>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <button className="primary-btn" disabled={approve.isPending || !reply.trim()} onClick={() => approve.mutate(reply.trim())}><UserCheck size={15}/>{approve.isPending ? 'Approving…' : needsHuman ? 'Approve and send as a person' : 'Approve and send'}</button>
-              {!needsHuman && <button className="secondary-btn" disabled={draftQuery.isFetching} onClick={() => void draftQuery.refetch()}>{draftQuery.isFetching ? 'Regenerating…' : 'Regenerate'}</button>}
+              {!needsHuman && !IS_STATIC && <button className="secondary-btn" disabled={draftQuery.isFetching} onClick={() => void draftQuery.refetch()}>{draftQuery.isFetching ? 'Regenerating…' : 'Regenerate'}</button>}
               <button className="ghost-btn" onClick={() => setReply('')}>Clear</button>
             </div>
             {approve.isError && <p className="mt-2 text-xs text-alert">{approve.error.message}</p>}

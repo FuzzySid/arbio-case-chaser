@@ -78,6 +78,20 @@ venv/bin/python -m pytest
 
 They cover the deadlines and the closing rule, the replay (including the blocked early close and the escalation), the safety routing, and that the model is never called for risky messages. The model is mocked, so no key is needed.
 
+## The static demo
+
+The public version needs no server and no API key. `backend/app/export_static.py` runs the scenario and asks Claude for the Inbox drafts once, then writes `frontend/public/demo-data.json`. Built with `VITE_STATIC=1`, the frontend answers every API route from that file. The draft shown for each message is the real model output from that run, and the page says so.
+
+```bash
+# regenerate the data (needs the data pack and ANTHROPIC_API_KEY; costs a few cents)
+cd backend && venv/bin/python -m app.export_static
+
+# build and preview the static site
+cd ../frontend && VITE_STATIC=1 npm run build && VITE_STATIC=1 npm run preview
+```
+
+A GitHub Actions workflow (`.github/workflows/pages.yml`) publishes it to GitHub Pages on every push to `main`.
+
 ## How it is built
 
 - **Backend:** FastAPI, Pydantic. `cases.py` holds the case model and rules, `replay.py` the engine that applies timed events to a case, `inbox.py` the safety routing and drafts, `arbio_data.py` the loader. No database: everything derives from the data pack and the scripted path.
