@@ -36,7 +36,7 @@ export default function CostDashboard() {
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
         <div className="eyebrow"><span className="h-2 w-2 rounded-full bg-accent"/> Usage-based cost projection</div>
-        <h1 className="page-title">Host Copilot Costs</h1>
+        <h1 className="page-title">Model costs</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">Monthly cost estimates use token averages from logged calls and the assumed monthly usage profile.</p>
       </div>
     </div>
@@ -78,7 +78,7 @@ export default function CostDashboard() {
 
       <section className="overflow-hidden rounded-lg border border-border bg-white">
         <header className="flex items-center p-5">
-          <div className="flex items-center gap-3"><Activity size={20}/><div><h2 className="font-display font-semibold">Recent usage log</h2><p className="text-xs text-muted">Most recent calls recorded by Host Copilot</p></div></div>
+          <div className="flex items-center gap-3"><Activity size={20}/><div><h2 className="font-display font-semibold">Recent usage log</h2><p className="text-xs text-muted">Most recent model calls</p></div></div>
         </header>
         {data.recent_calls.length === 0 ? <p className="px-5 pb-5 text-xs text-muted">No calls logged yet, showing projected cost from assumed usage.</p> : <>
           <div className="overflow-auto"><table className="w-full min-w-[640px] border-collapse text-left">
