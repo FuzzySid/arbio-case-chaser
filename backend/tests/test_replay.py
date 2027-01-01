@@ -67,28 +67,12 @@ def test_demo_measures(steps):
     assert metrics.close_attempts_blocked == 1
 
 
-def _words(text: str) -> list[str]:
-    return "".join(c.lower() if c.isalnum() else " " for c in text).split()
-
-
 def test_no_wording_is_copied_from_the_unlicensed_data_pack(steps):
     """Arbio's pack has no licence: replay text must be our own, not quoted.
     Fails if any 6 consecutive words of a step also appear in the pack's messages or events."""
-    import json
+    from tests.helpers import copied_phrases
 
-    from app.arbio_data import resolve_data_dir
-
-    path = resolve_data_dir()
-    situations = json.loads((path / "situations.json").read_text(encoding="utf-8"))
-    pack_texts = [m["body"] for c in json.loads((path / "conversations.json").read_text(encoding="utf-8")) for m in c["messages"]]
-    pack_texts += [e["text"] for s in situations for e in s["whatCanStillHappen"]]
-    pack_texts += [s["whatIsGoingOn"] for s in situations]
-    shingles = set()
-    for text in pack_texts:
-        words = _words(text)
-        shingles.update(tuple(words[i:i + 6]) for i in range(len(words) - 5))
     for step in steps:
         for label, text in [("text", step.text), ("summary", step.case.summary), *[("effect", e) for e in step.effects]]:
-            words = _words(text)
-            copied = [" ".join(words[i:i + 6]) for i in range(len(words) - 5) if tuple(words[i:i + 6]) in shingles]
+            copied = copied_phrases(text)
             assert not copied, f"{step.at} {label} copies the pack: {copied[:2]}"

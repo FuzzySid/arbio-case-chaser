@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import briefs, cases, conflicts, cost, listings, replies
+from app.routers import briefs, cases, conflicts, cost, inbox, listings, replies
 
 app = FastAPI(title="Host Copilot API", version="0.1.0")
 allowed_origins = ["http://localhost:5173"] + [
@@ -25,6 +25,7 @@ app.include_router(listings.router, prefix="/api")
 app.include_router(briefs.router, prefix="/api")
 app.include_router(cost.router, prefix="/api")
 app.include_router(cases.router, prefix="/api")
+app.include_router(inbox.router, prefix="/api")
 
 
 @app.get("/api/health")

@@ -79,6 +79,12 @@ def build_s01_case(data: ArbioData) -> Case:
 # Own wording for the pack's S01 messages and events, keyed by when they happen.
 # tests/test_replay.py checks that none of this text matches the pack.
 PARAPHRASED_TEXT: dict[datetime, str] = {
+    t("2026-11-28 07:48"): "Good morning. We woke up cold, with neither heating nor hot water. The bathroom boiler is "
+                           "flashing F.28, the thermometer reads 15 degrees, and our son is only two.",
+    t("2026-11-28 07:49"): "Hi Anna, sorry you are dealing with this. Please try one reset of the boiler: press and hold "
+                           "the round flame-symbol button for roughly three seconds, then give it two minutes.",
+    t("2026-11-28 08:31"): "We did the reset and it helped for a bit, but F.28 has returned and the radiators are cooling down.",
+    t("2026-11-28 08:32"): "Thanks for giving that a go. I have escalated your case to my colleagues, and one of them will contact you soon.",
     t("2026-11-28 09:04"): "Hello Anna, Lena from Arbio here. Sorry about the cold. We are arranging a technician "
                            "and will tell you a time as soon as we have one. Until then, a portable heater is "
                            "stored in the cupboard in the hall.",

@@ -308,3 +308,11 @@ def state_at(steps: list[Step], at: datetime) -> Step:
             break
         current = step
     return current
+
+
+def preview_reply(data: ArbioData, case: Case, at: datetime, by: str, text: str) -> Step:
+    """What approving a reply to the guest does to `case`, applied to a copy (nothing is stored)."""
+    run = _Replay(data, case)
+    run.apply(Event(at=at, source="team", kind="team_message", by=by, text=text,
+                    guest_update=True, complete=["reply-guest"]))
+    return next(step for step in run.steps if step.kind == "team_message")
